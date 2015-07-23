@@ -37,8 +37,9 @@
 **Code Snippets**
 
 + Creating User in CRUD
-        `public function store()
-	{
+        
+              `public function store()
+	       {
 		$message= 'created!';
 		$validator = Validator::make(Input::all(), $this->insertRules);
 		if ($validator->fails()) {
@@ -46,25 +47,23 @@
        	 	$validator->errors()->add('field', 'Something is wrong with this field');
         	return Redirect::to($this->createView)
             	->withErrors($validator);
-
-    	} else {
-			$mainModel= $this->mainModel;
-			foreach($this->storeAttributes as $attributes)
-			{
-				$mainModel[$attributes]=Input::get($attributes);
-			}
-			$this->preSave($mainModel);
-
-			if($mainModel->save()){
-				$this->postSave($mainModel, $message);
-			}
-			return View::make($this->storeView);
+                } else {
+	        $mainModel= $this->mainModel;
+		foreach($this->storeAttributes as $attributes)
+		{
+		$mainModel[$attributes]=Input::get($attributes);
 		}
-			
-	}`
+		$this->preSave($mainModel);
+                if($mainModel->save()){
+		$this->postSave($mainModel, $message);
+		}
+		return View::make($this->storeView);
+		}		
+	        }`
 
 + Facebook login	
-    	`session_start();
+    	
+        `session_start();
     	$app_id='767537120031009';
     	$app_secret='b6bcd1316f969bda285b55575c1198d2';
     	$path = 'http://localhost:8000/';
