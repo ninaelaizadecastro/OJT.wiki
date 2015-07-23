@@ -32,6 +32,15 @@
 + Improving some functions that are not working for the registration
 + Team Bldg (Batangas)
 
+> **Fifth Week**
++ Improvement in Additional Information page for Facebook Log In to make it look lighter
++ Incorporating Facebook Log In in all pages when not logged in and not just in the index page
++ Fixing referral stars and welcome bonus stars to users
++ Fixing referral email and email verification when clicked (Verified attribute of User must be changed)
++ Referral must not be changed when a person is referred
++ Making facebook name as the default value for username
+
+
 >
 ***
 **Code Snippets**
