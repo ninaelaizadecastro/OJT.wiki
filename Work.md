@@ -32,8 +32,86 @@
 + Improving some functions that are not working for the registration
 + Team Bldg (Batangas)
 
+>
 ***
-
 **Code Snippets**
+
++ Creating User in CRUD
+        `public function store()
+	{
+		$message= 'created!';
+		$validator = Validator::make(Input::all(), $this->insertRules);
+		if ($validator->fails()) {
+       	 	$messages = $validator->messages();
+       	 	$validator->errors()->add('field', 'Something is wrong with this field');
+        	return Redirect::to($this->createView)
+            	->withErrors($validator);
+
+    	} else {
+			$mainModel= $this->mainModel;
+			foreach($this->storeAttributes as $attributes)
+			{
+				$mainModel[$attributes]=Input::get($attributes);
+			}
+			$this->preSave($mainModel);
+
+			if($mainModel->save()){
+				$this->postSave($mainModel, $message);
+			}
+			return View::make($this->storeView);
+		}
+			
+	}`
+
++ Facebook login	
+    	`session_start();
+    	$app_id='767537120031009';
+    	$app_secret='b6bcd1316f969bda285b55575c1198d2';
+    	$path = 'http://localhost:8000/';
+    	$redirect_url= $path;
+
+    	FacebookSession::setDefaultApplication($app_id, $app_secret);
+    	$helper = new FacebookRedirectLoginHelper($redirect_url);
+    	$session = $helper->getSessionFromRedirect();
+  
+ 		if (isset($session)) {
+    		$request= new FacebookRequest($session, 'GET', '/me');
+    		$response= $request->execute();
+    		$graph=$response->getGraphObject(GraphUser::classname());
+			$fb=$graph->getId();
+			$fb_name= $graph->getName();
+			$fb_name= strtolower($fb_name);
+			$fb_name= preg_replace('/\s+/','',$fb_name);
+
+    		$user =  $this->registration->where('fb_id',$fb)->first();
+
+			if($user)
+			{
+				Auth::loginUsingId($user->user_id);
+				return Redirect::route('frontend.website.login');
+			}
+			else
+			{
+				return View::make('app.frontend.website.registration.registration-facebook')
+    			->with('password', $fb)
+				->with('username', $fb_name);
+			}
+  		}`
++ Sending Verification Email
+
+                               `$token_url = URL::route('frontend.website.register.activate', $token);
+				$additionalConfig = array();
+				$additionalConfig['user']  	   = Input::all();
+
+				$after_content = "To complete your registration, please click this link: <br /><br />";
+				$after_content .= "<a href='".$token_url."'' target='_blank'>Activate my stardibs.com Account</a>";
+				
+				
+				 $additionalConfig['recipient_email'] = Input::get('email');
+				 $additionalConfig['recipient_name'] = ucwords(Input::get('first_name'));
+				 $additionalConfig['after_content'] = $after_content;
+						
+				$this->emailTemplate->sendEmailTemplate('registration', $additionalConfig );`
+
 
 
