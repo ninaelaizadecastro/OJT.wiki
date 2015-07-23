@@ -32,4 +32,8 @@
 + Improving some functions that are not working for the registration
 + Team Bldg (Batangas)
 
+***
+
+**Code Snippets**
+
 
