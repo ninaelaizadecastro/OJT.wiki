@@ -41,7 +41,7 @@
 + Making facebook name as the default value for username
 
 
->
+
 ***
 **Code Snippets**
 
@@ -121,6 +121,7 @@
 						
 				$this->emailTemplate->sendEmailTemplate('registration', $additionalConfig );`
 
+***
 
 > All of the modules assigned to me were finished before the deadline. A fully working facebook login for sample site, DTR, and for the latest version of Stardibs site was done. The Email sending for the verification of the account was also accomplished as well as adding additional points for the users in the form of Welcome Bonus Stars and Referral Commission Stars.
 	
