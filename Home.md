@@ -1,1 +1,1 @@
-Welcome to the OJT wiki!
+A wiki repository for practicum report.
