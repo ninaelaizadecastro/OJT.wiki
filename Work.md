@@ -122,4 +122,12 @@
 				$this->emailTemplate->sendEmailTemplate('registration', $additionalConfig );`
 
 
+> All of the modules assigned to me were finished before the deadline. A fully working facebook login for sample site, DTR, and for the latest version of Stardibs site was done. The Email sending for the verification of the account was also accomplished as well as adding additional points for the users in the form of Welcome Bonus Stars and Referral Commission Stars.
+	
+>The team has a daily code review session every five in the afternoon to give opinions and constructive criticism on how he/she can optimize the codes. It was really helpful because sometimes, the programmer can't see her own mistakes and the improvement that can be done to make the code work. But of course, the help of the supervisor had also been useful when the intern doesn't know what to do anymore. 
+	
+>One of the project assigned to the interns, the Daily Time Record (DTR), is now being used by the company employees. The next modules assigned to the interns are for the enhancement of the new version of Stardibs site that will be launched this coming August.
+	
+>Working in Stardibs has been a great experience for both fun and enhancing skill reasons. The modules they assigned to the interns proved that they treat their interns as a Junior Programmer and was given equal responsibility as if they are the company's employees. The company itself and the training they gave was really one of a kind.
+
 
